@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import Falta from '../../components/Falta.astro';
+import Propuesta from '../../components/Propuesta.astro';
+import { publicaciones, fechaTexto, tiposPublicacion } from '../../lib/datos.js';
+const lista = publicaciones();
+---
+<Base titulo="Investigación" descripcion="Estudios, notas y datos sobre el crimen y las políticas de seguridad, cada cifra con su fuente.">
+  <header class="cabeza">
+    <div class="wrap">
+      <h1>Investigación</h1>
+      <p class="entrada">Notas breves, estudios y datos para entender qué funciona contra el crimen. Cada cifra va con la institución que la produjo y su fecha de corte.</p>
+    </div>
+  </header>
+  <section class="seccion">
+    <div class="wrap bloque">
+      <div class="rotulo">
+        <h2>Publicaciones</h2>
+        <p>Tipos: {Object.values(tiposPublicacion).join(', ').toLowerCase()}. <Propuesta /></p>
+      </div>
+      {lista.length === 0 ? (
+        <div class="caja-falta">Primeras publicaciones: pendientes de que el equipo las aporte.</div>
+      ) : (
+        <ul class="filas">
+          {lista.map((p) => (
+            <li>
+              <p class="meta">{tiposPublicacion[p.tipo] ?? p.tipo}, {fechaTexto(p.fecha)}{(p.temas ?? []).length ? `. Temas: ${p.temas.join(', ')}` : ''} {p.borrador && <Falta texto="Borrador" />}</p>
+              <h3><a href={`/investigacion/${p.slug}/`}>{p.titulo}</a></h3>
+              <p>{p.resumen}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+  <section class="seccion gris">
+    <div class="wrap bloque">
+      <div class="rotulo"><h2>Cómo citamos los datos</h2></div>
+      <p>No publicamos ninguna cifra sin la institución que la produjo, el nombre de la base o del estudio y la fecha de corte.</p>
+    </div>
+  </section>
+</Base>

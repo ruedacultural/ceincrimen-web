@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Falta from '../components/Falta.astro';
+import sitio from '../data/sitio.json';
+---
+<Base titulo="Privacidad" descripcion="Cómo usa CEINCRIMEN los datos personales que recibe en este sitio.">
+  <header class="cabeza"><div class="wrap">
+    <h1>Privacidad y datos personales</h1>
+    <p class="entrada">Cómo usa {sitio.nombre} los datos que recibe en este sitio. <Falta texto="Texto base para revisión legal antes de publicar" /></p>
+  </div></header>
+  <section class="seccion">
+    <div class="wrap prosa">
+      <h2>Qué datos recibimos</h2>
+      <p>Solo los que escribes en el formulario de contacto o de inscripción: nombre, correo, motivo y mensaje.</p>
+      <h2>Para qué los usamos</h2>
+      <p>Para responder tu mensaje y, si te inscribes, para gestionar tu participación en el curso. No los vendemos ni los cedemos a terceros con fines comerciales.</p>
+      <h2>Tus derechos</h2>
+      <p>Puedes pedir acceso, corrección o eliminación de tus datos en cualquier momento, conforme a la Ley N.° 29733, Ley de Protección de Datos Personales, escribiendo a {sitio.contacto.correo ?? <Falta texto="correo general por definir" />}.</p>
+      <h2>Cookies</h2>
+      <p>Este sitio no usa cookies de seguimiento ni de publicidad. <Falta texto="Actualizar si se agrega analítica" /></p>
+      <h2>Responsable</h2>
+      <p>{sitio.nombreCompleto}, {sitio.contacto.direccion}. <Falta texto="Razón social y RUC por confirmar" /></p>
+    </div>
+  </section>
+</Base>

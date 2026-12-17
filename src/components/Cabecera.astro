@@ -1,0 +1,24 @@
+---
+import { menu } from '../data/menu.js';
+const ruta = Astro.url.pathname;
+const activa = (href) => href === '/' ? ruta === '/' : ruta.startsWith(href);
+---
+<header class="sitio">
+  <div class="wrap">
+    <a class="marca" href="/" aria-label="CEINCRIMEN, inicio"><img src="/img/logo-horizontal-color.svg" alt="CEINCRIMEN, Centro de Estudios e Investigación contra el Crimen" width="230" height="60" /></a>
+    <button class="btn-menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav class="principal" id="menu" aria-label="Principal">
+      <ul>
+        {menu.map((m) => <li><a href={m.href} aria-current={activa(m.href) ? 'page' : undefined}>{m.texto}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</header>
+<script>
+  const b = document.querySelector('.btn-menu');
+  const n = document.getElementById('menu');
+  const cerrar = () => { n?.classList.remove('abierto'); b?.setAttribute('aria-expanded', 'false'); };
+  b?.addEventListener('click', () => { const a = n?.classList.toggle('abierto'); b.setAttribute('aria-expanded', String(!!a)); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrar(); });
+  n?.querySelectorAll('a').forEach((a) => a.addEventListener('click', cerrar));
+</script>

@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Falta from '../components/Falta.astro';
+import Propuesta from '../components/Propuesta.astro';
+import sitio from '../data/sitio.json';
+import equipo from '../data/equipo.json';
+---
+<Base titulo="Nosotros" descripcion={`Qué es ${sitio.nombre}, cómo trabaja y quiénes lo integran.`}>
+  <header class="cabeza">
+    <div class="wrap">
+      <h1>Nosotros</h1>
+      <p class="entrada">{sitio.nombre} es el {sitio.nombreCompleto}, con sede en Lima. Dicta cursos, investiga y publica evidencia sobre el crimen y las políticas para enfrentarlo.</p>
+    </div>
+  </header>
+  <section class="seccion">
+    <div class="wrap bloque">
+      <div class="rotulo"><h2>Por qué existimos</h2></div>
+      <div><p><Falta texto="Historia y propósito en palabras del equipo: año de creación, quiénes lo fundaron y para qué." /></p></div>
+    </div>
+  </section>
+  <section class="seccion">
+    <div class="wrap bloque">
+      <div class="rotulo"><h2>Cómo trabajamos</h2><p><Propuesta /></p></div>
+      <ul class="filas">
+        <li><h3>Con fuentes</h3><p>Cada cifra se publica con la institución que la produjo y su fecha de corte.</p></li>
+        <li><h3>Sin jerga ni alarma</h3><p>Explicamos los datos de forma que se entiendan fuera del ámbito académico.</p></li>
+        <li><h3>Para quien decide</h3><p>Formamos a quienes diseñan y aplican las políticas de seguridad.</p></li>
+        <li><h3>Desde la evidencia</h3><p>Opinamos sobre las políticas a partir de lo que muestran los datos.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section class="seccion gris" id="equipo">
+    <div class="wrap bloque">
+      <div class="rotulo"><h2>Equipo</h2></div>
+      <ul class="filas">
+        {equipo.personas.map((p) => (
+          <li class="persona">
+            {p.foto ? <img class="foto" src={`/img/equipo/${p.foto}`} alt={`Retrato de ${p.nombre}`} loading="lazy" /> : <div class="foto vacia">Foto pendiente</div>}
+            <div>
+              <h3>{p.nombre}</h3>
+              <p class="cargo">{p.cargo ?? <Falta texto="Cargo por confirmar" />}</p>
+              {p.bio ? <p>{p.bio} {p.estadoBio === 'borrador' && <Falta texto="Borrador para validar" />}</p> : <p><Falta texto="Reseña pendiente" /></p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="seccion">
+    <div class="wrap bloque">
+      <div class="rotulo"><h2>Sede</h2></div>
+      <p>{sitio.contacto.direccion} {sitio.contacto.direccionNota && <Falta texto="Confirmar que sigue vigente" />}</p>
+    </div>
+  </section>
+</Base>

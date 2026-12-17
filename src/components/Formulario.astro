@@ -1,0 +1,58 @@
+---
+import sitio from '../data/sitio.json';
+import { cursos } from '../lib/datos.js';
+const endpoint = sitio.formulario.endpoint;
+---
+<form class="form" id="form-contacto" method="post" action={endpoint || '#'} data-endpoint={endpoint} novalidate>
+  <label>Nombre<input name="nombre" autocomplete="name" required maxlength="120" /></label>
+  <label>Correo<input name="correo" type="email" autocomplete="email" required maxlength="160" /></label>
+  <label>Motivo
+    <select name="motivo" id="motivo">
+      <option value="inscripcion">Inscripción a un curso</option>
+      <option value="capacitacion">Capacitación para mi institución</option>
+      <option value="prensa">Prensa</option>
+      <option value="otro">Otro</option>
+    </select>
+  </label>
+  <label id="campo-curso">Curso
+    <select name="curso" id="curso">
+      {cursos.filter((c) => c.estado !== 'cerrado').map((c) => <option value={c.slug}>{c.titulo}</option>)}
+    </select>
+  </label>
+  <label>Mensaje<textarea name="mensaje" rows="5" required maxlength="3000"></textarea></label>
+  <div class="trampa" aria-hidden="true"><label>No llenar<input name="sitio_web" tabindex="-1" autocomplete="off" /></label></div>
+  <input type="hidden" name="t0" value="" />
+  <label class="casilla">
+    <input type="checkbox" name="acepto" required />
+    <span>Leí la <a href="/privacidad/">política de privacidad</a> y acepto que CEINCRIMEN use mis datos para responder este mensaje.</span>
+  </label>
+  <div><button class="btn pri" type="submit">Enviar mensaje</button></div>
+  <div class="estado" role="status" aria-live="polite" hidden></div>
+</form>
+<script>
+  const f = document.getElementById('form-contacto');
+  const est = f.querySelector('.estado');
+  const motivo = f.querySelector('#motivo');
+  const campoCurso = f.querySelector('#campo-curso');
+  f.t0.value = String(Date.now());
+  const q = new URLSearchParams(location.search || (location.hash.split('?')[1] ?? ''));
+  if (q.get('motivo')) motivo.value = q.get('motivo');
+  if (q.get('curso')) f.querySelector('#curso').value = q.get('curso');
+  const ver = () => { campoCurso.hidden = motivo.value !== 'inscripcion'; };
+  motivo.addEventListener('change', ver); ver();
+  const mostrar = (tipo, txt) => { est.hidden = false; est.className = 'estado ' + tipo; est.textContent = txt; };
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    const destino = f.dataset.endpoint;
+    if (!destino) { mostrar('info', 'Este formulario aún no está conectado. Cuando el sitio se publique, los mensajes llegarán al correo de CEINCRIMEN.'); return; }
+    const boton = f.querySelector('button[type=submit]'); boton.disabled = true;
+    try {
+      const r = await fetch(destino, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d.ok) { mostrar('ok', 'Mensaje enviado. Te responderemos por correo.'); f.reset(); f.t0.value = String(Date.now()); }
+      else mostrar('error', d.error || 'No pudimos enviar el mensaje. Inténtalo otra vez en unos minutos.');
+    } catch { mostrar('error', 'No pudimos enviar el mensaje. Revisa tu conexión e inténtalo otra vez.'); }
+    boton.disabled = false;
+  });
+</script>

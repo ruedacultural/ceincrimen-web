@@ -1,0 +1,25 @@
+---
+import sitio from '../data/sitio.json';
+import { menu } from '../data/menu.js';
+import Falta from './Falta.astro';
+const anio = new Date().getFullYear();
+---
+<footer class="sitio">
+  <div class="wrap">
+    <div><img src="/img/logo-horizontal-blanco.svg" alt="CEINCRIMEN" width="220" height="57" loading="lazy" /></div>
+    <div>
+      <h2>Sede</h2>
+      <p>{sitio.contacto.direccion}</p>
+    </div>
+    <div>
+      <h2>Secciones</h2>
+      <ul>{menu.filter((m) => m.href !== '/').map((m) => <li><a href={m.href}>{m.texto}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+      <p>{sitio.contacto.correo ? <a href={`mailto:${sitio.contacto.correo}`}>{sitio.contacto.correo}</a> : <Falta texto="Correo general por definir" />}</p>
+      <p><a href="/privacidad/">Privacidad y datos personales</a></p>
+    </div>
+  </div>
+  <div class="wrap legal">© {anio} {sitio.nombreCompleto}</div>
+</footer>

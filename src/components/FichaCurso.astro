@@ -1,0 +1,17 @@
+---
+// Un curso como fila de lista: título, datos y enlace. Sin tarjeta.
+import Falta from './Falta.astro';
+import { horasTotales, precioTexto, fechaTexto } from '../lib/datos.js';
+const { curso: c, nivel = 3 } = Astro.props;
+const H = nivel === 2 ? 'h2' : 'h3';
+---
+<div class="curso">
+  <p class="meta">{c.tipo}, {c.modalidad.split(',')[0].toLowerCase()}</p>
+  <H><a href={`/cursos/${c.slug}/`}>{c.titulo}</a></H>
+  <p>{c.subtitulo}</p>
+  <dl class="datos">
+    <dt>Duración</dt><dd>{c.sesiones} sesiones de {c.horasPorSesion} horas ({horasTotales(c)} horas)</dd>
+    <dt>Inicio</dt><dd>{fechaTexto(c.inicio) ?? <Falta texto="Por confirmar" reemplazo="Por anunciar" />}</dd>
+    <dt>Inversión</dt><dd>{precioTexto(c) ?? <Falta texto="Por confirmar" reemplazo="Por anunciar" />}</dd>
+  </dl>
+</div>

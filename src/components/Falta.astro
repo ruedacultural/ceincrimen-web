@@ -1,0 +1,7 @@
+---
+// Marca visible de contenido pendiente. Solo se muestra mientras sitio.prototipo es true;
+// en el sitio publicado muestra el texto de reemplazo (o nada).
+import sitio from '../data/sitio.json';
+const { texto = 'Pendiente', reemplazo = '' } = Astro.props;
+---
+{sitio.prototipo ? <span class="falta">{texto}</span> : reemplazo}

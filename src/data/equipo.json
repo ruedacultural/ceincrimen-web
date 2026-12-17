@@ -1,0 +1,23 @@
+{
+  "_ayuda": "Una entrada por persona. foto: nombre del archivo dentro de public/img/equipo/ (cuadrada, mínimo 800 x 800 px). bio: 2 a 4 frases en tercera persona. Si un dato es null, el sitio lo marca como pendiente. estadoBio: 'validada' o 'borrador'.",
+  "personas": [
+    {
+      "nombre": "Leonardo Caparrós",
+      "cargo": "Director ejecutivo",
+      "cargoFuente": "Tarjeta personal de 2023",
+      "bio": null,
+      "estadoBio": null,
+      "foto": null,
+      "enlaces": []
+    },
+    {
+      "nombre": "Gabriel Ramos",
+      "cargo": null,
+      "cargoFuente": "En la tarjeta de 2023 figuraba como asesor; cargo actual por confirmar",
+      "bio": "Politólogo (PUCP) y magíster en Administración (ESAN), con diplomatura en ciencia de datos para las ciencias sociales y la gestión pública. Dirigió la Dirección de Gestión del Conocimiento para la Seguridad del Ministerio del Interior, a cargo del Observatorio Nacional de Seguridad Ciudadana. Ha sido docente en la PUCP y en ESAN.",
+      "estadoBio": "borrador",
+      "foto": null,
+      "enlaces": []
+    }
+  ]
+}

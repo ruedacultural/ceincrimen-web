@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import FichaCurso from '../../components/FichaCurso.astro';
+import Propuesta from '../../components/Propuesta.astro';
+import { cursos } from '../../lib/datos.js';
+const vigentes = cursos.filter((c) => c.estado !== 'cerrado');
+const pasados = cursos.filter((c) => c.estado === 'cerrado');
+---
+<Base titulo="Cursos" descripcion="Cursos virtuales de criminología aplicada para quienes diseñan, aplican y comunican políticas de seguridad.">
+  <header class="cabeza">
+    <div class="wrap">
+      <h1>Cursos</h1>
+      <p class="entrada">Cursos virtuales de criminología aplicada para funcionarios, policías, periodistas y estudiantes de ciencias sociales.</p>
+    </div>
+  </header>
+  <section class="seccion">
+    <div class="wrap bloque">
+      <div class="rotulo"><h2>Próximos cursos</h2></div>
+      <ul class="filas">{vigentes.map((c) => <li><FichaCurso curso={c} /></li>)}</ul>
+    </div>
+  </section>
+  <section class="seccion gris">
+    <div class="wrap bloque">
+      <div class="rotulo"><h2>Capacitación para instituciones</h2><p><Propuesta /></p></div>
+      <div>
+        <p>Si tu institución necesita formar a su equipo en análisis del delito o en evaluación de políticas de seguridad, escríbenos y conversamos sobre un programa a su medida.</p>
+        <div class="acciones" style="margin-top:16px"><a class="btn sec" href="/contacto/?motivo=capacitacion">Solicitar información</a></div>
+      </div>
+    </div>
+  </section>
+  {pasados.length > 0 && (
+    <section class="seccion"><div class="wrap bloque"><div class="rotulo"><h2>Cursos anteriores</h2></div><ul class="filas">{pasados.map((c) => <li><FichaCurso curso={c} /></li>)}</ul></div></section>
+  )}
+</Base>

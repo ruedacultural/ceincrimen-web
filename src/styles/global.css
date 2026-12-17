@@ -1,0 +1,174 @@
+/* CEINCRIMEN · estilos del sitio (dirección institucional, manual v3).
+   Colores de marca: azul #20377A, naranja #CF6B30, lavanda #878DBF, gris #88898D.
+   Tipografía: Libre Franklin para títulos, navegación y datos; Source Serif 4 para lectura.
+   Montserrat queda solo dentro del logotipo. */
+:root{
+  --azul:#20377A; --azul-osc:#1A2B60; --naranja:#CF6B30; --naranja-txt:#A84F1B; --lavanda:#878DBF;
+  --tinta:#1B2233; --tinta-2:#4A5163; --gris-txt:#5E6474; --regla:#CDD2DC; --regla-suave:#E4E7ED;
+  --superficie:#F3F4F7; --dato:#2E4B9E;
+  --sans:"Libre Franklin",Arial,sans-serif; --serif:"Source Serif 4",Georgia,serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--tinta);font:18px/1.65 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--sans);color:var(--azul);margin:0;text-wrap:balance;letter-spacing:-.005em}
+h1{font-size:clamp(34px,4.4vw,54px);line-height:1.08;font-weight:600}
+h2{font-size:clamp(24px,2.6vw,30px);line-height:1.2;font-weight:600}
+h3{font-size:20px;line-height:1.3;font-weight:600}
+h4{font-size:16px;line-height:1.35;font-weight:600}
+p{margin:0 0 14px;max-width:66ch}
+ul,ol{max-width:66ch}
+a{color:var(--azul);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--naranja-txt)}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:3px solid var(--naranja);outline-offset:2px}
+.saltar{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:50;font-family:var(--sans)}
+.saltar:focus{left:8px}
+
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(5vw,20px)}
+.seccion{padding-block:clamp(44px,6vw,88px)}
+.seccion + .seccion{border-top:1px solid var(--regla)}
+.gris{background:var(--superficie)}
+.seccion.gris + .seccion,.seccion + .seccion.gris{border-top:0}
+
+/* Retícula de informe: título a la izquierda, contenido a la derecha */
+.bloque{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px clamp(24px,4vw,64px)}
+.bloque > .rotulo h2{position:sticky;top:96px}
+.bloque > .rotulo p{font:15px/1.5 var(--sans);color:var(--gris-txt);margin-top:10px}
+@media(max-width:860px){.bloque{grid-template-columns:1fr}.bloque > .rotulo h2{position:static}}
+
+.entrada{font-size:clamp(19px,1.7vw,22px);line-height:1.5;color:var(--tinta-2);max-width:60ch}
+.nota{font:15px/1.5 var(--sans);color:var(--gris-txt)}
+
+/* Filas: listas con regla, en lugar de tarjetas */
+.filas{list-style:none;margin:0;padding:0;max-width:none;border-top:2px solid var(--azul)}
+.filas > li{padding:22px 0;border-bottom:1px solid var(--regla)}
+.filas h3{margin-bottom:6px}
+.filas h3 a{color:var(--azul);text-decoration:none}
+.filas h3 a:hover{text-decoration:underline}
+.filas p{margin-bottom:6px}
+.filas .meta{font:14px/1.5 var(--sans);color:var(--gris-txt);margin-bottom:6px}
+
+/* Datos en pares rótulo/valor */
+dl.datos{display:grid;grid-template-columns:max-content 1fr;gap:8px 24px;margin:0;font:16px/1.5 var(--sans)}
+dl.datos dt{color:var(--gris-txt)}
+dl.datos dd{margin:0;color:var(--tinta);font-weight:500}
+
+/* Botones */
+.btn{display:inline-block;font:600 16px/1 var(--sans);text-decoration:none;border-radius:2px;padding:14px 20px;border:1px solid var(--azul);cursor:pointer}
+.btn.pri{background:var(--azul);color:#fff}
+.btn.pri:hover{background:var(--azul-osc);color:#fff}
+.btn.sec{background:#fff;color:var(--azul)}
+.btn.sec:hover{background:var(--superficie);color:var(--azul)}
+.acciones{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:28px}
+
+/* Marcas del prototipo: falta (resaltado) y propuesta (nota sobria) */
+.falta{background:#FFEFA8;color:#4D3B00;font:500 .82em/1.6 var(--sans);padding:1px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.caja-falta{background:#FFF6CC;color:#4D3B00;font:500 15px/1.5 var(--sans);padding:18px 20px;border-left:4px solid #E0B400}
+.propuesta{font:italic 400 .82em var(--serif);color:var(--gris-txt);white-space:nowrap}
+.aviso-proto{background:#FFF6CC;font:14px/1.4 var(--sans);color:#4D3B00}
+.aviso-proto .wrap{padding-block:9px}
+
+/* Cabecera */
+.franja{display:flex;height:6px}
+.franja i:nth-child(1){background:var(--azul);flex:.16}
+.franja i:nth-child(2){background:var(--lavanda);flex:.16}
+.franja i:nth-child(3){background:var(--naranja);flex:1}
+header.sitio{background:#fff;border-bottom:1px solid var(--regla);position:sticky;top:0;z-index:20}
+header.sitio .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:16px;position:relative}
+header.sitio .marca img{width:clamp(180px,20vw,232px)}
+nav.principal ul{display:flex;gap:4px 26px;flex-wrap:wrap;list-style:none;margin:0;padding:0;max-width:none}
+nav.principal a{display:block;font:500 15px var(--sans);color:var(--tinta);text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+nav.principal a:hover{color:var(--azul);border-color:var(--regla)}
+nav.principal a[aria-current="page"]{color:var(--azul);border-color:var(--azul)}
+.btn-menu{display:none;font:500 15px var(--sans);background:#fff;border:1px solid var(--regla);color:var(--azul);border-radius:2px;padding:10px 14px;min-height:44px}
+@media(max-width:960px){
+  .btn-menu{display:block}
+  nav.principal{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--regla);padding:4px max(5vw,20px) 16px}
+  nav.principal.abierto{display:block}
+  nav.principal ul{flex-direction:column;gap:0}
+  nav.principal a{padding:12px 0;border-bottom:1px solid var(--regla-suave)}
+}
+
+/* Portada */
+.portada{padding-block:clamp(56px,8vw,120px) clamp(44px,6vw,80px)}
+.portada .bloque{align-items:end}
+.portada h1{max-width:17ch}
+.portada .entrada{margin-top:24px}
+.proximo{border-top:2px solid var(--azul);padding-top:18px}
+.proximo .meta{font:500 14px var(--sans);color:var(--gris-txt);margin-bottom:6px}
+.proximo h2{font-size:24px;margin-bottom:8px}
+.proximo dl.datos{margin:14px 0 18px;font-size:15px}
+
+/* Páginas interiores */
+.cabeza{padding-block:clamp(44px,6vw,88px) clamp(32px,4vw,52px);border-bottom:1px solid var(--regla)}
+.cabeza .entrada{margin-top:20px}
+.miga{font:14px var(--sans);color:var(--gris-txt);margin-bottom:22px}
+.miga a{color:inherit}
+.preguntas{list-style:none;margin:0;padding:0;counter-reset:p;max-width:none;border-top:2px solid var(--azul)}
+.preguntas li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--regla)}
+.preguntas li::before{counter-increment:p;content:counter(p);font:600 22px/1.2 var(--sans);color:var(--azul)}
+.preguntas h3{font-size:19px}
+.preguntas .meta{font:14px var(--sans);color:var(--gris-txt);margin-top:4px}
+.persona{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px}
+.persona .foto{width:120px;aspect-ratio:4/5;object-fit:cover;background:var(--superficie)}
+.persona .foto.vacia{display:grid;place-items:center;text-align:center;font:500 13px/1.3 var(--sans);color:#4D3B00;background:#FFF6CC;padding:8px}
+.persona .cargo{font:500 15px var(--sans);color:var(--gris-txt);margin-bottom:8px}
+@media(max-width:520px){.persona{grid-template-columns:1fr}}
+.prosa{max-width:68ch}
+.prosa h2{margin:40px 0 12px}
+.prosa li{margin-bottom:6px}
+.fuente{font:14px/1.5 var(--sans);color:var(--gris-txt);border-top:1px solid var(--regla);padding-top:10px;margin-top:20px}
+table{border-collapse:collapse;width:100%;font:15px/1.45 var(--sans)}
+caption{text-align:left;font-weight:600;color:var(--azul);padding-bottom:8px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--regla);vertical-align:top}
+thead th{font-weight:600;color:var(--tinta);border-bottom:2px solid var(--azul)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.desliza{overflow-x:auto}
+
+/* Formulario */
+form.form{display:grid;gap:18px;max-width:560px}
+form.form label{font:500 15px var(--sans);color:var(--tinta);display:grid;gap:6px}
+form.form .casilla{grid-template-columns:auto 1fr;align-items:start;gap:10px;font:16px/1.5 var(--serif);color:var(--tinta-2)}
+form.form .casilla input{margin-top:5px}
+form.form input,form.form textarea,form.form select{font:16px var(--sans);border:1px solid #9AA0AE;border-radius:2px;padding:11px 12px;background:#fff;color:var(--tinta)}
+form.form input:focus,form.form textarea:focus,form.form select:focus{border-color:var(--azul);outline:2px solid var(--azul);outline-offset:0}
+form.form .trampa{position:absolute;left:-5000px}
+form.form .estado{font:15px/1.5 var(--sans);padding:12px 14px;border-left:4px solid}
+form.form .estado.ok{background:#EAF3EC;color:#1E5631;border-color:#2E7D46}
+form.form .estado.info{background:#FFF6CC;color:#4D3B00;border-color:#E0B400}
+form.form .estado.error{background:#FBEAE6;color:#8A2A12;border-color:#B23B1E}
+
+/* Gráficos (reglas del manual: barras finas, una serie, fuente y tabla siempre) */
+.grafico{margin:0}
+.grafico h3{margin-bottom:2px}
+.grafico .unidad{font:14px var(--sans);color:var(--gris-txt);margin:0 0 12px}
+.grafico svg{width:100%;height:auto;display:block}
+.grafico .grilla{stroke:var(--regla-suave);stroke-width:1}
+.grafico .base{stroke:#8A90A0;stroke-width:1}
+.grafico .barra{fill:var(--dato)}
+.grafico .barra:hover{fill:var(--azul-osc)}
+.grafico text{font:12px var(--sans);fill:var(--gris-txt)}
+.grafico text.valor{fill:var(--tinta);font-weight:600}
+.grafico details{margin-top:10px;font:14px var(--sans)}
+.grafico summary{cursor:pointer;color:var(--azul)}
+.grafico details table{margin-top:8px;font-size:14px}
+
+/* Pie */
+footer.sitio{background:var(--azul-osc);color:#CDD1E6;font:15px/1.6 var(--sans);margin-top:0}
+footer.sitio .wrap{display:grid;gap:32px;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,2.6fr));padding-block:56px 40px}
+@media(max-width:860px){footer.sitio .wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){footer.sitio .wrap{grid-template-columns:1fr}}
+footer.sitio h2{color:#fff;font-size:15px;font-weight:600;margin-bottom:8px}
+footer.sitio a{color:#fff;text-decoration:none}
+footer.sitio a:hover{text-decoration:underline;color:#fff}
+footer.sitio ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+footer.sitio p{margin:0 0 6px}
+footer.sitio img{width:210px}
+footer.sitio .legal{display:block;border-top:1px solid rgba(255,255,255,.16);padding-block:18px;font-size:14px;color:#AEB4D2}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.curso h2 a,.curso h3 a{color:var(--azul);text-decoration:none}
+.curso h2 a:hover,.curso h3 a:hover{text-decoration:underline}
+.curso .meta{font:500 14px/1.5 var(--sans);color:var(--gris-txt);margin-bottom:6px}
+.curso h3{font-size:24px;margin-bottom:8px}
+.curso dl.datos{margin-top:14px;font-size:15px}

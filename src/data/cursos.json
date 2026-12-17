@@ -1,0 +1,33 @@
+{
+  "_ayuda": "Un objeto por curso. slug: la dirección del curso (sin tildes ni espacios). estado: 'abierto', 'proximo' o 'cerrado'. Los campos null se muestran como 'por confirmar'. precio en soles, solo el número.",
+  "cursos": [
+    {
+      "slug": "funciona-la-mano-dura",
+      "estado": "proximo",
+      "tipo": "Curso libre",
+      "titulo": "¿Funciona la mano dura?",
+      "subtitulo": "Criminología aplicada para evaluar y diseñar políticas de seguridad",
+      "resumen": "Cuatro preguntas sobre las políticas de mano dura, trabajadas en dos sesiones cada una, para aprender a distinguir lo que reduce la violencia de lo que solo llena las cárceles.",
+      "modalidad": "Virtual, en vivo",
+      "sesiones": 8,
+      "horasPorSesion": 3,
+      "publico": ["Funcionarios públicos", "Policías", "Periodistas", "Estudiantes de ciencias sociales"],
+      "comoSeDicta": "Clases virtuales en vivo. Materiales y evaluaciones en Google Classroom. Las grabaciones quedan disponibles solo para las personas inscritas.",
+      "preguntas": [
+        { "pregunta": "¿Por qué algunas políticas de mano dura llenan las cárceles sin reducir la violencia, y otras sí la reducen?", "sesiones": "Sesiones 1 y 2" },
+        { "pregunta": "¿Izquierda y derecha prometen lo mismo cuando hablan de mano dura?", "sesiones": "Sesiones 3 y 4" },
+        { "pregunta": "¿Qué cambia en un barrio cuando una pandilla deja de mandar?", "sesiones": "Sesiones 5 y 6" },
+        { "pregunta": "¿Qué puede aprender el Perú de El Salvador sin copiar su modelo?", "sesiones": "Sesiones 7 y 8" }
+      ],
+      "docentes": [
+        { "nombre": "José Villaorduña", "credenciales": "Magíster en Sociología, maestrando en Criminología", "bio": null, "foto": null }
+      ],
+      "inicio": null,
+      "horario": null,
+      "precio": null,
+      "certificado": null,
+      "inscripcionUrl": null,
+      "fuente": "Plan de implementación del curso, noviembre de 2026"
+    }
+  ]
+}

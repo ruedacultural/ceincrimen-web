@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import FichaCurso from '../components/FichaCurso.astro';
+import Propuesta from '../components/Propuesta.astro';
+import Falta from '../components/Falta.astro';
+import { cursos, publicaciones, fechaTexto, tiposPublicacion } from '../lib/datos.js';
+const destacado = cursos.find((c) => c.estado !== 'cerrado') ?? cursos[0];
+const ultimas = publicaciones().slice(0, 3);
+---
+<Base>
+  <section class="portada">
+    <div class="wrap">
+      <div style="max-width:880px">
+        <h1>Investigación y formación sobre el crimen y las políticas de seguridad</h1>
+        <p class="entrada">Dictamos cursos de criminología aplicada para quienes diseñan, ejecutan y comunican políticas de seguridad, y publicamos estudios en los que cada cifra lleva su fuente y su fecha de corte. <Propuesta /></p>
+        <div class="acciones">
+          <a class="btn pri" href="/cursos/">Ver los cursos</a>
+          <a href="/investigacion/">Leer las publicaciones</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {destacado && (
+    <section class="seccion gris">
+      <div class="wrap bloque">
+        <div class="rotulo"><h2>Próximo curso</h2></div>
+        <div class="proximo"><FichaCurso curso={destacado} /><div class="acciones" style="margin-top:20px"><a class="btn pri" href={`/cursos/${destacado.slug}/`}>Ver el programa</a></div></div>
+      </div>
+    </section>
+  )}
+
+  <section class="seccion">
+    <div class="wrap bloque">
+      <div class="rotulo"><h2>Líneas de trabajo</h2></div>
+      <ul class="filas">
+        <li><h3><a href="/cursos/">Cursos</a></h3><p>Cursos virtuales de criminología aplicada para funcionarios, policías, periodistas y estudiantes.</p></li>
+        <li><h3><a href="/investigacion/">Investigación</a></h3><p>Estudios y notas sobre qué funciona contra el crimen. Cada cifra va con la institución que la produjo.</p></li>
+        <li><h3>Conocimiento abierto <Propuesta /></h3><p>Materiales y datos de consulta libre para discutir la seguridad con evidencia.</p></li>
+        <li><h3><a href="/observatorio/">Observatorio</a></h3><p>Indicadores, boletines y tableros sobre el crimen y la respuesta del Estado. Está en preparación.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="wrap bloque">
+      <div class="rotulo"><h2>Publicaciones recientes</h2><p><a href="/investigacion/">Todas las publicaciones</a></p></div>
+      {ultimas.length === 0 ? (
+        <div class="caja-falta">Aquí aparecerán las tres publicaciones más recientes.</div>
+      ) : (
+        <ul class="filas">
+          {ultimas.map((p) => (
+            <li>
+              <p class="meta">{tiposPublicacion[p.tipo] ?? p.tipo}, {fechaTexto(p.fecha)} {p.borrador && <Falta texto="Borrador" />}</p>
+              <h3><a href={`/investigacion/${p.slug}/`}>{p.titulo}</a></h3>
+              <p>{p.resumen}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+</Base>

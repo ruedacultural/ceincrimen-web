@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Propuesta from '../components/Propuesta.astro';
+import GraficoBarras from '../components/GraficoBarras.astro';
+import obs from '../data/observatorio.json';
+const indicadores = obs.indicadores.filter((i) => i.fuente && i.fechaCorte);
+---
+<Base titulo="Observatorio" descripcion="Observatorio de CEINCRIMEN sobre el crimen y las políticas de seguridad. En preparación.">
+  <header class="cabeza">
+    <div class="wrap">
+      <h1>Observatorio</h1>
+      <p class="entrada">{obs.presentacion} {obs.presentacionEsPropuesta && <Propuesta />}</p>
+      {!obs.publicado && <p class="nota" style="margin-top:16px">En preparación. Los primeros indicadores se publicarán cuando estén definidas las series, sus fuentes y la frecuencia de actualización.</p>}
+    </div>
+  </header>
+  <section class="seccion">
+    <div class="wrap bloque">
+      <div class="rotulo"><h2>Qué tendrá</h2><p><Propuesta /></p></div>
+      <ul class="filas">
+        {obs.modulos.map((m) => <li><h3>{m.nombre}</h3><p>{m.descripcion}</p></li>)}
+      </ul>
+    </div>
+  </section>
+  {obs.publicado && indicadores.length > 0 && (
+    <section class="seccion gris">
+      <div class="wrap bloque">
+        <div class="rotulo"><h2>Indicadores</h2><p>Cada gráfico muestra la institución que produjo el dato y la fecha de corte. Los datos de cada uno están en su tabla.</p></div>
+        <div style="display:grid;gap:56px">{indicadores.map((i) => <GraficoBarras indicador={i} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>

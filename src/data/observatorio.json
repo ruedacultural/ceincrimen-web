@@ -1,0 +1,13 @@
+{
+  "_ayuda": "El observatorio está apagado (publicado: false) y se muestra como 'en preparación'. Cada indicador DEBE tener fuente y fechaCorte; si falta alguno, 'npm run check-data' falla y el indicador no se publica.",
+  "publicado": false,
+  "presentacion": "Un espacio para seguir, con datos abiertos y fuentes visibles, cómo evolucionan el crimen y las respuestas del Estado.",
+  "presentacionEsPropuesta": true,
+  "modulos": [
+    { "nombre": "Indicadores", "descripcion": "Series de datos con su fuente, unidad y fecha de corte, para consultar y descargar." },
+    { "nombre": "Boletines", "descripcion": "Lecturas periódicas de los datos, escritas para quien decide y para la prensa." },
+    { "nombre": "Tableros", "descripcion": "Gráficos interactivos por territorio y por tipo de delito." },
+    { "nombre": "Datos abiertos", "descripcion": "Las tablas detrás de cada gráfico, en CSV, con su diccionario de variables." }
+  ],
+  "indicadores": []
+}

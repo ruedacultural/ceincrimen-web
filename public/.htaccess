@@ -1,0 +1,12 @@
+# Para hosting con Apache (la mayoría de planes compartidos). Si el host usa otro servidor, se ignora.
+ErrorDocument 404 /404.html
+RewriteEngine On
+# Forzar https cuando el certificado esté activo
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# Caché larga para los archivos con huella de Astro
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} =~ m#^/_astro/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>

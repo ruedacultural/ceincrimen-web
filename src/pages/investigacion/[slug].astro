@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Falta from '../../components/Falta.astro';
+import sitio from '../../data/sitio.json';
+import { publicaciones, fechaTexto, tiposPublicacion } from '../../lib/datos.js';
+export function getStaticPaths() {
+  return publicaciones().map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Contenido } = p;
+const esquema = { '@context': 'https://schema.org', '@type': 'Article', headline: p.titulo, datePublished: p.fecha, inLanguage: 'es', author: (p.autores ?? []).map((a) => ({ '@type': 'Person', name: a })), publisher: { '@type': 'Organization', name: sitio.nombreCompleto } };
+---
+<Base titulo={p.titulo} descripcion={p.resumen} esquema={esquema}>
+  <article>
+    <header class="cabeza">
+      <div class="wrap" style="max-width:900px;margin-inline:auto">
+        <p class="miga"><a href="/investigacion/">Investigación</a> / {tiposPublicacion[p.tipo] ?? p.tipo}</p>
+        <h1>{p.titulo}</h1>
+        <p class="entrada">{p.resumen}</p>
+        <p class="nota" style="margin-top:18px">{(p.autores ?? []).join(', ')}. {fechaTexto(p.fecha)}. {p.borrador && <Falta texto="Borrador" />}</p>
+      </div>
+    </header>
+    <div class="seccion"><div class="wrap prosa" style="margin-inline:auto">
+      <Contenido />
+      <div class="fuente"><strong>Fuentes:</strong> {(p.fuentes ?? []).join('; ')}</div>
+    </div></div>
+  </article>
+</Base>

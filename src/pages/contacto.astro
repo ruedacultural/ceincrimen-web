@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Falta from '../components/Falta.astro';
+import Formulario from '../components/Formulario.astro';
+import sitio from '../data/sitio.json';
+---
+<Base titulo="Contacto" descripcion={`Escribe a ${sitio.nombre} para inscribirte a un curso, pedir una capacitación o para prensa.`}>
+  <header class="cabeza">
+    <div class="wrap">
+      <h1>Contacto</h1>
+      <p class="entrada">Escríbenos para inscribirte a un curso, pedir una capacitación para tu institución o hacer una consulta de prensa.</p>
+    </div>
+  </header>
+  <section class="seccion">
+    <div class="wrap bloque">
+      <div class="rotulo">
+        <h2>Datos</h2>
+        <dl class="datos" style="margin-top:16px">
+          <dt>Dirección</dt><dd>{sitio.contacto.direccion}</dd>
+          <dt>Correo</dt><dd>{sitio.contacto.correo ? <a href={`mailto:${sitio.contacto.correo}`}>{sitio.contacto.correo}</a> : <Falta texto="Correo general por definir" />}</dd>
+          <dt>Teléfono</dt><dd>{sitio.contacto.telefono ?? <Falta texto="Número institucional por definir" reemplazo="Por correo" />}</dd>
+          <dt>Redes</dt><dd>{sitio.contacto.redes.length ? sitio.contacto.redes.map((r) => <a href={r.url} style="margin-right:12px">{r.nombre}</a>) : <Falta texto="Cuentas por definir" reemplazo="Próximamente" />}</dd>
+        </dl>
+      </div>
+      <div><Formulario /></div>
+    </div>
+  </section>
+</Base>

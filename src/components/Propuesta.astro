@@ -1,0 +1,6 @@
+---
+// Nota sobria para contenido que espera aprobación. Desaparece al publicar (sitio.prototipo = false).
+import sitio from '../data/sitio.json';
+const { texto = 'propuesta' } = Astro.props;
+---
+{sitio.prototipo && <span class="propuesta">({texto})</span>}

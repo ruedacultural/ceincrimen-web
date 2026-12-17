@@ -1,0 +1,16 @@
+{
+  "name": "ceincrimen-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sitio web de CEINCRIMEN, Centro de Estudios e Investigación contra el Crimen",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check-data": "node scripts/check-data.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.2"
+  }
+}

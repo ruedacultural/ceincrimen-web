@@ -1,0 +1,22 @@
+{
+  "_ayuda": "Datos generales del sitio. Un valor null se muestra en el sitio como 'pendiente'. Cambia prototipo a false solo cuando el sitio esté listo para publicarse.",
+  "nombre": "CEINCRIMEN",
+  "nombreCompleto": "Centro de Estudios e Investigación contra el Crimen",
+  "lema": "Evidencia para decidir mejor sobre seguridad",
+  "lemaEsPropuesta": true,
+  "descripcion": "Cursos de criminología aplicada e investigación sobre crimen y políticas de seguridad, cada cifra con su fuente.",
+  "url": null,
+  "prototipo": true,
+  "mostrarBorradores": true,
+  "contacto": {
+    "direccion": "Calle Francisco Masías 544, Oficina 1101, San Isidro, Lima",
+    "direccionNota": "Tomada de la hoja membretada y las tarjetas de 2023. Por confirmar que sigue vigente.",
+    "correo": null,
+    "telefono": null,
+    "redes": []
+  },
+  "formulario": {
+    "_ayuda": "Dirección a la que el formulario envía los mensajes. Vacío = el formulario muestra que aún no está conectado. Para el hosting con PHP usa \"/api/contacto.php\".",
+    "endpoint": ""
+  }
+}
